@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run CTelemetry smoke tests
+        run: ./tests/smoke_test.sh
+
+      - name: Build release MacHUD.app
+        run: ./scripts/build_app.sh
+
+      - name: Package zip and SHA256
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          ARCHIVE="MacHUD-${TAG}-arm64.zip"
+          ditto -c -k --keepParent dist/MacHUD.app "$ARCHIVE"
+          shasum -a 256 "$ARCHIVE" | tee "${ARCHIVE}.sha256"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ARCHIVE="MacHUD-${TAG}-arm64.zip"
+          SHA=$(awk '{print $1}' "${ARCHIVE}.sha256")
+          gh release create "$TAG" "$ARCHIVE" "${ARCHIVE}.sha256" \
+            --title "MacHUD ${TAG}" \
+            --generate-notes \
+            --notes "### SHA256\n\`\`\`\n${SHA}  ${ARCHIVE}\n\`\`\`\n\n> Ad-hoc signed open-source build. If Gatekeeper blocks first launch, run \`xattr -cr /Applications/MacHUD.app\` or build from source in ~14s with \`./scripts/build_app.sh\`."

@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-smoke:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run CTelemetry smoke tests
+        run: ./tests/smoke_test.sh
+
+      - name: Build release MacHUD.app
+        run: ./scripts/build_app.sh
+
+      - name: Verify app bundle and signature
+        run: |
+          test -x dist/MacHUD.app/Contents/MacOS/MacHUD
+          test -f dist/MacHUD.app/Contents/Resources/AppIcon.icns
+          codesign --verify --deep --strict dist/MacHUD.app
