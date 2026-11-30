@@ -23,7 +23,11 @@ let package = Package(
         .executableTarget(
             name: "TelemetrySmoke",
             dependencies: ["CTelemetry"],
-            path: "Sources/TelemetrySmoke"
+            path: "Sources/TelemetrySmoke",
+            linkerSettings: [
+                .linkedFramework("Metal"),
+                .linkedFramework("IOKit")
+            ]
         ),
         .executableTarget(
             name: "MacHUD",

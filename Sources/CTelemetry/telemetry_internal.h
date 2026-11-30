@@ -66,6 +66,12 @@ struct MacHUDTelemetryContext {
 
     // GPU
     io_service_t gpu_service;
+    void *gpu_ioreport_lib;
+    void *gpu_ioreport_sub;
+    void *gpu_ioreport_subbed;
+    void *gpu_ioreport_prev;
+    uint64_t gpu_ioreport_prev_ns;
+    bool gpu_ioreport_ready;
 
     // Memory & Network
     vm_size_t page_size;
@@ -98,6 +104,7 @@ void machud_cpu_sample(MacHUDTelemetryContext *ctx, MacHUDSnapshot *snap);
 
 void machud_gpu_init(MacHUDTelemetryContext *ctx);
 void machud_gpu_destroy(MacHUDTelemetryContext *ctx);
+void machud_gpu_reset(MacHUDTelemetryContext *ctx);
 void machud_gpu_sample(MacHUDTelemetryContext *ctx, MacHUDSnapshot *snap);
 
 void machud_mem_net_init(MacHUDTelemetryContext *ctx);

@@ -31,6 +31,7 @@ void machud_telemetry_get_hw_info(const MacHUDTelemetryContext *ctx, MacHUDHardw
 void machud_telemetry_reset_deltas(MacHUDTelemetryContext *ctx) {
     if (!ctx) return;
     machud_cpu_reset(ctx);
+    machud_gpu_reset(ctx);
     machud_net_reset(ctx);
 }
 
