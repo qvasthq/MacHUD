@@ -11,6 +11,5 @@ no sudo, no Screen Recording). Swift package: `Sources/`, `scripts/`, `tests/`. 
 
 ## Rules
 - Build and test before every commit. README numbers are re-measured on this Mac before they change.
-- English in every file; no secrets in git.
 - Publishing is a ship and needs Dean's approval. Working context (STATUS, HANDOFF, DECISIONS, research) lives in the office:
   `/Volumes/Working/studio/workshops/machud/AGENTS.md`. Studio rules: `/Volumes/Working/studio/AGENTS.md`.
