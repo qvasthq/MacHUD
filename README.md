@@ -26,9 +26,9 @@ Native **1.1 MB** floating HUD overlay and system monitor for **Apple Silicon Ma
 
 ## Why MacHUD?
 
-Looking for a lightweight **MSI Afterburner** or **MangoHud**-style floating system HUD on macOS without root helpers or privacy prompts? MacHUD tracks live Apple Silicon system telemetry — CPU, GPU, memory, temperatures, fans, power, and network — over **Metal games**, **local LLM inference (Ollama, MLX, llama.cpp)**, and **long builds**:
+Looking for a lightweight **MSI Afterburner** or **MangoHud**-style floating system HUD on macOS without root helpers or privacy prompts? MacHUD tracks live Apple Silicon system telemetry — CPU, GPU, memory, temperatures, fans, power, and network — over **fullscreen Metal games**, **local LLM inference (Ollama, MLX, llama.cpp)**, and **long builds**:
 
-- **Floating or Desktop-Pinned with Opt-in Click-Through** — Keep MacHUD always on top as a non-activating overlay (`Floating` mode) or pinned to the wallpaper (`Desktop` mode). Enable **Click-through** so clicks pass straight through the HUD into games, terminals, or IDEs, and hold **`⌥ Option`** anytime to drag or click controls.
+- **Floating or Desktop-Pinned with Opt-in Click-Through** — Keep MacHUD visible over native **fullscreen apps & Metal games** (including **macOS Game Mode**) as a non-activating `Floating` overlay, or pinned to the wallpaper (`Desktop` mode). Enable **Click-through** so clicks pass straight through the HUD into games, terminals, or IDEs, and hold **`⌥ Option`** anytime to drag or click controls.
 - **Accurate Metal Gaming & Ray Tracing GPU Utilization** — MacHUD reads hardware GPU active residency directly from runtime-loaded `libIOReport.dylib` (`GPU Performance States` / `GPUPH`), avoiding the shared reset-on-read `0%` dropouts and Ray Tracing undercounting seen with `IOAccelerator`'s `PerformanceStatistics["Device Utilization %"]` (verified in *Control Ultimate Edition* and synthetic Metal Ray Tracing on Apple M6), with automatic fallback to `IOAccelerator` if `GPUPH` is unavailable.
 - **No `sudo`, No Screen Recording** — Every sensor runs strictly in user space with zero privileged daemons. MacHUD omits per-app FPS capture by design so macOS never asks for Screen Recording permission or shows the orange menu-bar capture dot (pair MacHUD with Apple's built-in **Metal Performance HUD** when you also want per-app Metal FPS).
 - **Near-Zero Observer Overhead** — Built in bare-metal C (`CTelemetry`) + native AppKit/`CALayer` (no Electron, no SwiftUI update loop). Runs on a single coalesced `.utility` efficiency-core timer (`250 ms` leeway) and drops to **0% CPU** when hidden, occluded, locked, or asleep.
@@ -66,7 +66,7 @@ Measured live side-by-side on an **Apple M6 Mac mini** (`macOS 27.2.1`, 32 GB RA
 
 | Tool | Form Factor | Permissions | Apple Silicon GPU Source | Footprint |
 |---|---|---|---|---|
-| **MacHUD** | Floating overlay HUD (opt-in click-through) + Desktop pin | **No `sudo`, no Screen Recording** | **`IOReport` `GPUPH`** (`IOAccelerator` fallback) | **1.1 MB `.app` · ~0.2% CPU · 22 MB** *(measured M6)* |
+| **MacHUD** | Fullscreen & Game Mode floating HUD (click-through) + Desktop pin | **No `sudo`, no Screen Recording** | **`IOReport` `GPUPH`** (`IOAccelerator` fallback) | **1.1 MB `.app` · ~0.2% CPU · 22 MB** *(measured M6)* |
 | **Activity Monitor** | Full GUI window | None | `IOReport` / system daemon | System app · ~2.1% CPU · 57 MB+ *(measured M6)* |
 | **[Stats](https://github.com/exelban/stats)** | Menu bar (+ opt-in widgets) | No `sudo` for core | `IOAccelerator` `Device Utilization %` | 8.36 MB DMG |
 | **[macmon](https://github.com/vladkens/macmon)** | Terminal TUI / JSON / Prometheus | No `sudo` | `IOReport` | 0.96 MB CLI tarball |
