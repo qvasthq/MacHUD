@@ -4,6 +4,8 @@
 
 # MacHUD
 
+*by [Qvast](https://github.com/qvasthq)*
+
 **A system monitor shouldn't drain the system it monitors.**
 
 Native **1.1 MB** floating HUD overlay and system monitor for **Apple Silicon Macs** (designed for **M1–M6+**, **macOS 13+**). Monitor live **CPU (E/P/S clusters)**, **GPU utilization (`IOReport`)**, **unified memory & swap**, **die temperatures**, **thermal state**, **fan RPM**, **system & compute power (watts)**, and **network throughput** — at **~0.2% CPU**, **22 MB RAM**, zero dependencies, **no `sudo`**, and **no Screen Recording permission**.
@@ -86,7 +88,7 @@ Measured live side-by-side on an **Apple M6 Mac mini** (`macOS 27.2.1`, 32 GB RA
 Requires only Apple Command Line Tools (`xcode-select --install`) on macOS 13+ (no full Xcode install needed):
 
 ```bash
-git clone https://github.com/ducnguyenenterprise/MacHUD.git && cd MacHUD
+git clone https://github.com/qvasthq/MacHUD.git && cd MacHUD
 ./tests/smoke_test.sh   # Verify Mach, IOKit, AppleSMC, and IOReport sensors locally
 ./scripts/build_app.sh
 cp -R dist/MacHUD.app /Applications/ && open /Applications/MacHUD.app
@@ -95,7 +97,7 @@ cp -R dist/MacHUD.app /Applications/ && open /Applications/MacHUD.app
 ### Option 2 — Homebrew Tap *(once released)*
 
 ```bash
-brew install --cask ducnguyenenterprise/tap/machud
+brew install --cask qvasthq/tap/machud
 ```
 
 > Free MIT release (ad-hoc signed, no $99/yr Apple notarization). If Gatekeeper blocks first launch on a downloaded binary, run `xattr -cr /Applications/MacHUD.app` once — or use **Option 1** to build locally in ~14 seconds.
