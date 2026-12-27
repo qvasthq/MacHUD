@@ -35,7 +35,23 @@ jobs:
         run: |
           ARCHIVE="MacHUD-${TAG}-arm64.zip"
           SHA=$(awk '{print $1}' "${ARCHIVE}.sha256")
+          cat <<EOF > release_notes.md
+          ### SHA256
+          \`\`\`
+          ${SHA}  ${ARCHIVE}
+          \`\`\`
+
+          ### First Launch (Un-notarized Ad-Hoc Build)
+          MacHUD is a free MIT open-source build without paid Apple notarization. After moving \`MacHUD.app\` to \`/Applications\`, clear the browser download quarantine flag once so macOS Gatekeeper allows first launch (also resolves the macOS 15+ *"is damaged"* message):
+
+          \`\`\`bash
+          xattr -dr com.apple.quarantine /Applications/MacHUD.app
+          open /Applications/MacHUD.app
+          \`\`\`
+
+          Or use **System Settings → Privacy & Security → Open Anyway**, or build locally in ~14s with \`./scripts/build_app.sh\` (zero Gatekeeper warning).
+          EOF
           gh release create "$TAG" "$ARCHIVE" "${ARCHIVE}.sha256" \
             --title "MacHUD ${TAG}" \
             --generate-notes \
-            --notes "### SHA256\n\`\`\`\n${SHA}  ${ARCHIVE}\n\`\`\`\n\n> Ad-hoc signed open-source build. If Gatekeeper blocks first launch, run \`xattr -cr /Applications/MacHUD.app\` or build from source in ~14s with \`./scripts/build_app.sh\`."
+            --notes-file release_notes.md

@@ -81,11 +81,38 @@ Measured live side-by-side on an **Apple M6 Mac mini** (`macOS 27.2.1`, 32 GB RA
 - Choose **macmon** or **mactop** for a terminal TUI or JSON/Prometheus metrics pipeline.
 - Choose **Apple's Metal Performance HUD** (alone or paired alongside MacHUD) when you specifically need per-app Metal FPS and frame-time graphs.
 
-## Install & Verify
+## Install & First Launch
 
-### Option 1 — Build from Source *(recommended · ~14s · Command Line Tools only · zero Gatekeeper warning)*
+### Option 1 — Download Prebuilt App *(GitHub Releases)*
 
-Requires only Apple Command Line Tools (`xcode-select --install`) on macOS 13+ (no full Xcode install needed):
+1. Download the latest `MacHUD-v*-arm64.zip` (and optional `.sha256`) from [GitHub Releases](https://github.com/qvasthq/MacHUD/releases/latest).
+2. *(Optional)* Verify the archive checksum:
+
+```bash
+shasum -a 256 -c MacHUD-v*-arm64.zip.sha256
+```
+
+3. Unzip and move `MacHUD.app` into `/Applications` *(required if you enable **Launch at Login**)*.
+4. **Allow first launch (un-notarized build / macOS Gatekeeper):**
+
+MacHUD is a free, MIT open-source app signed ad-hoc without a paid $99/yr Apple Developer ID notarization certificate. On macOS 15 Sequoia and newer, right-click → Open no longer overrides Gatekeeper for browser-downloaded binaries, and macOS may show *"Apple could not verify `MacHUD.app` is free of malware"* or *"`MacHUD.app` is damaged and can't be opened"*. Clear the browser download quarantine flag once using either method:
+
+- **Terminal *(fastest · works on all macOS 13+ versions · also resolves the `"damaged"` warning)*:**
+
+```bash
+xattr -dr com.apple.quarantine /Applications/MacHUD.app
+open /Applications/MacHUD.app
+```
+
+- **System Settings *(no Terminal · macOS 15+)*:**
+  1. Double-click `/Applications/MacHUD.app`, then click **Done** on the Gatekeeper alert.
+  2. Open **System Settings → Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to *"`MacHUD.app` was blocked"*.
+  3. Click **Open Anyway** again and authenticate with Touch ID or your password.
+  *(If macOS shows `"is damaged"` instead of offering **Open Anyway**, run the single `xattr` command above once — the archive is not corrupted, only ad-hoc signed with a browser quarantine attribute.)*
+
+### Option 2 — Build from Source *(~14s · Command Line Tools only · zero Gatekeeper warning)*
+
+Prefer compiling locally rather than downloading a prebuilt binary or running `xattr`? Locally built apps never receive `com.apple.quarantine`, so macOS opens them immediately with no Gatekeeper warning. Requires only Apple Command Line Tools (`xcode-select --install`) on macOS 13+ (no full Xcode install needed):
 
 ```bash
 git clone https://github.com/qvasthq/MacHUD.git && cd MacHUD
@@ -94,13 +121,13 @@ git clone https://github.com/qvasthq/MacHUD.git && cd MacHUD
 cp -R dist/MacHUD.app /Applications/ && open /Applications/MacHUD.app
 ```
 
-### Option 2 — Homebrew Tap *(once released)*
+### Uninstall
+
+MacHUD installs no background daemons, launch agents, or privileged helpers. Disable **Launch at Login** (if enabled) and quit MacHUD from the menu bar, then delete the app and its JSON config:
 
 ```bash
-brew install --cask qvasthq/tap/machud
+rm -rf /Applications/MacHUD.app "$HOME/Library/Application Support/MacHUD"
 ```
-
-> Free MIT release (ad-hoc signed, no $99/yr Apple notarization). If Gatekeeper blocks first launch on a downloaded binary, run `xattr -cr /Applications/MacHUD.app` once — or use **Option 1** to build locally in ~14 seconds.
 
 ## Controls
 
@@ -126,8 +153,11 @@ MacHUD is designed for Apple Silicon Macs (**M1 through M6+**) running **macOS 1
 ### Does MacHUD affect gaming FPS or benchmark scores?
 MacHUD's single coalesced `.utility` efficiency-core timer uses **~0.2% of one CPU core** (`~22 MB` RAM) at the default `2s` refresh rate, and automatically suspends polling to **0% CPU** whenever the HUD is hidden, occluded, locked, or asleep.
 
-### Why is MacHUD ad-hoc signed instead of notarized on `homebrew/cask`?
-MacHUD is a free, zero-dependency MIT open-source project without a paid Apple Developer ID subscription. Every line of C and Swift source is auditable and compiles locally in ~14 seconds with only Apple Command Line Tools (`./scripts/build_app.sh`).
+### Does MacHUD connect to the internet, phone home, or collect analytics?
+No. MacHUD runs 100% offline with zero third-party dependencies and makes zero outbound network requests (`URLSession`, `CFNetwork`, and `Network.framework` are not used anywhere in the codebase). The Network row reads local kernel interface byte counters (`sysctl` `NET_RT_IFLIST2`) only.
+
+### Why does macOS Gatekeeper warn on the downloaded app, and why is MacHUD not notarized?
+MacHUD is a free, zero-dependency MIT open-source project without a paid $99/yr Apple Developer ID subscription, so prebuilt releases are ad-hoc signed and un-notarized (which also prevents listing on official `homebrew/cask`). When downloaded from a browser, macOS flags the app with `com.apple.quarantine` and may report it as unverified or *"damaged"* on macOS 15+. Clear that single quarantine flag once with `xattr -dr com.apple.quarantine /Applications/MacHUD.app`, or audit the full C/Swift source and build locally in ~14 seconds with only Apple Command Line Tools (`./scripts/build_app.sh`) for zero Gatekeeper prompts.
 
 ## Testing
 
