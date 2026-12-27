@@ -20,6 +20,8 @@ Native **1.1 MB** floating HUD overlay and system monitor for **Apple Silicon Ma
 
 ---
 
+https://github.com/user-attachments/assets/1afed938-260c-44b2-bd46-0bfecfeac161
+
 <p align="center">
   <img src="docs/hero_showcase.png" width="800" alt="MacHUD Collapsed, Expanded, and Inline Customize frosted glass HUD views showing live Apple Silicon CPU, GPU, Memory, Temperatures, Fans, Network, Swap, Power, Thermal State, and CPU Clusters" />
 </p>
